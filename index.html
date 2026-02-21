@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Robozeka - Binary Rain</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Courier New', Courier, monospace;
+      color: #0f0;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #00ff41;
+      text-shadow: 0 0 10px #0f0;
+    }
+
+    h1 {
+      font-size: 5rem;
+      margin: 0;
+      letter-spacing: 8px;
+    }
+
+    p {
+      font-size: 2rem;
+      margin: 20px 0;
+    }
+
+    .logo-container {
+      margin-bottom: 40px;
+    }
+
+    img.logo {
+      max-width: 400px;
+      filter: drop-shadow(0 0 20px #00ff41);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="matrix"></canvas>
+
+  <div class="content">
+    <div class="logo-container">
+      <!-- Buraya Robozeka logosunu koyabilirsin -->
+      <img class="logo" src="https://i.imgur.com/ROBOZEKA-LOGO-URL.png" alt="Robozeka Logo">
+      <!-- Eğer logo linkin yoksa, aşağıdaki satırı sil veya kendi linkini yapıştır -->
+    </div>
+
+    <h1>ROBOZEKA</h1>
+    <p>YAPAY ZEKA & ROBOTİK TAKIMI</p>
+    <p>TEKNOFEST 2026 - HACK MODE AKTİF</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const chars = '0101010101ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?';
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+    for (let x = 0; x < columns; x++) {
+      drops[x] = Math.random() * canvas.height;
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f0';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 35);
+
+    window.addEventListener('resize', () => {
+      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+    });
+  </script>
+</body>
+</html>
